@@ -10,7 +10,9 @@ from care.emr.models.organization import FacilityOrganization
 from care.facility.models import Facility
 
 FACILITY_NAME = "مستشفى سويد"
-PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "questionnaires.json")
+# Inside "manage.py shell -c exec(...)" __file__ points at Django's own command folder,
+# so read the copy made by setup (docker compose cp templates backend:/tmp/templates).
+PATH = "/tmp/templates/questionnaires.json"
 
 facility = Facility.objects.filter(name=FACILITY_NAME).first()
 if facility is None:
